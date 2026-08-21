@@ -1,5 +1,6 @@
 "use client";
 
+import { SEED_RESERVATIONS } from "@/lib/reservations/seed";
 import { getAllReservations, useReservationStore } from "@/lib/reservations/store";
 import { useHasMounted } from "@/lib/useHasMounted";
 import type { Room } from "@/lib/rooms/data";
@@ -16,9 +17,10 @@ export default function ReservationsTable({ rooms }: { rooms: Room[] }) {
   const updateStatus = useReservationStore((state) => state.updateStatus);
   const mounted = useHasMounted();
 
-  if (!mounted) return null;
-
-  const allReservations = getAllReservations(userReservations)
+  // マウント前(SSR/ハイドレーション一致パス)はSEED_RESERVATIONSのみの安全なデフォルトで
+  // 一覧を描画する。テーブル全体を`mounted`でnull化せず、この計算だけを条件分岐させることで
+  // 大きな表が遅れて出現するCLSを避ける（/reserveのReservationFlowと同じ対応）。
+  const allReservations = (mounted ? getAllReservations(userReservations) : SEED_RESERVATIONS)
     .slice()
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   const userReservationIds = new Set(userReservations.map((r) => r.id));

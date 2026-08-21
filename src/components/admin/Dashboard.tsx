@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 import { Bar, BarChart, CartesianGrid, Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { formatDateLocal } from "@/lib/date";
+import { SEED_RESERVATIONS } from "@/lib/reservations/seed";
 import { getAllReservations, useReservationStore } from "@/lib/reservations/store";
 import { useHasMounted } from "@/lib/useHasMounted";
 import type { Room } from "@/lib/rooms/data";
@@ -18,7 +19,13 @@ export default function Dashboard({ rooms }: { rooms: Room[] }) {
   const userReservations = useReservationStore((state) => state.reservations);
   const mounted = useHasMounted();
 
-  const allReservations = useMemo(() => getAllReservations(userReservations), [userReservations]);
+  // マウント前(SSR/ハイドレーション一致パス)はSEED_RESERVATIONSのみの安全なデフォルトで
+  // 計算する。コンポーネント全体を`mounted`でnull化せず、この計算だけを条件分岐させることで
+  // 大きなダッシュボードが遅れて出現するCLSを避ける（/reserveのReservationFlowと同じ対応）。
+  const allReservations = useMemo(
+    () => (mounted ? getAllReservations(userReservations) : SEED_RESERVATIONS),
+    [mounted, userReservations],
+  );
 
   const stats = useMemo(() => {
     const confirmed = allReservations.filter((r) => r.status === "confirmed");
@@ -46,8 +53,6 @@ export default function Dashboard({ rooms }: { rooms: Room[] }) {
 
     return { totalRevenue, totalCount, avgPrice, dailyRevenue, roomBreakdown };
   }, [allReservations, rooms]);
-
-  if (!mounted) return null;
 
   return (
     <div>

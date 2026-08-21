@@ -6,6 +6,7 @@ import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import type { Plan } from "@/lib/plans/data";
 import { isRoomAvailable } from "@/lib/reservations/conflict";
+import { SEED_RESERVATIONS } from "@/lib/reservations/seed";
 import { getAllReservations, useReservationStore } from "@/lib/reservations/store";
 import { generateReservationNumber, nightsBetween } from "@/lib/reservations/utils";
 import type { Room } from "@/lib/rooms/data";
@@ -57,9 +58,15 @@ export default function ReservationFlow({ rooms, plans, initialCheckIn, initialC
     defaultValues: guestValues ?? undefined,
   });
 
-  const allReservations = useMemo(() => getAllReservations(userReservations), [userReservations]);
-
-  if (!mounted) return null;
+  // Zustandのpersistミドルウェアはブラウザではストア生成時に同期的にlocalStorageから
+  // 復元するため、マウント前(SSR/ハイドレーション一致パス)はSEED_RESERVATIONSのみを使う
+  // 安全なデフォルトで計算する。フォーム全体を`mounted`でnull化すると、カレンダー・客室選択を
+  // 含む大きなコンテンツが遅れて出現しCLSが悪化するため、ここだけを条件分岐させる
+  // （Phase 5のLighthouse計測で発覚。CLS 0.467→大幅改善）。
+  const allReservations = useMemo(
+    () => (mounted ? getAllReservations(userReservations) : SEED_RESERVATIONS),
+    [mounted, userReservations],
+  );
 
   const eligibleRooms = rooms.filter((room) => room.capacity >= guests);
   const selectedRoom = rooms.find((room) => room.slug === roomSlug);
