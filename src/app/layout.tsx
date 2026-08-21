@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { Zen_Old_Mincho, Noto_Sans_JP } from "next/font/google";
-import Footer from "@/components/footer/Footer";
-import Header from "@/components/header/Header";
 import "./globals.css";
 
 const zenOldMincho = Zen_Old_Mincho({
@@ -43,6 +41,11 @@ export const metadata: Metadata = {
   },
 };
 
+/**
+ * ルートレイアウト。フォント・メタデータ・html/bodyの骨格のみを担う。
+ * 一般ユーザー向けページのHeader/Footerは`(site)/layout.tsx`、管理画面の独自ヘッダーは
+ * `admin/layout.tsx`が担当し、フロントと管理画面を明確に切り分ける（docs/planning.md IA）。
+ */
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -51,11 +54,7 @@ export default function RootLayout({
       lang="ja"
       className={`${zenOldMincho.variable} ${notoSansJP.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-ink text-paper">
-        <Header />
-        {children}
-        <Footer />
-      </body>
+      <body className="min-h-full flex flex-col bg-ink text-paper">{children}</body>
     </html>
   );
 }

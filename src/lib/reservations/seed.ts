@@ -20,7 +20,7 @@ export const SEED_RESERVATIONS: Reservation[] = [
     paymentMethod: "credit",
     status: "confirmed",
     totalPrice: 228000,
-    createdAt: "2026-07-01T00:00:00.000Z",
+    createdAt: "2026-08-09T03:00:00.000Z",
   },
   {
     id: "seed-02",
@@ -36,7 +36,7 @@ export const SEED_RESERVATIONS: Reservation[] = [
     paymentMethod: "onsite",
     status: "confirmed",
     totalPrice: 104000,
-    createdAt: "2026-07-03T00:00:00.000Z",
+    createdAt: "2026-08-11T05:00:00.000Z",
   },
   {
     id: "seed-03",
@@ -52,7 +52,7 @@ export const SEED_RESERVATIONS: Reservation[] = [
     paymentMethod: "credit",
     status: "confirmed",
     totalPrice: 68000,
-    createdAt: "2026-07-05T00:00:00.000Z",
+    createdAt: "2026-08-13T02:00:00.000Z",
   },
   {
     id: "seed-04",
@@ -68,7 +68,7 @@ export const SEED_RESERVATIONS: Reservation[] = [
     paymentMethod: "credit",
     status: "confirmed",
     totalPrice: 148000,
-    createdAt: "2026-07-08T00:00:00.000Z",
+    createdAt: "2026-08-15T07:00:00.000Z",
   },
   {
     id: "seed-05",
@@ -84,7 +84,7 @@ export const SEED_RESERVATIONS: Reservation[] = [
     paymentMethod: "onsite",
     status: "confirmed",
     totalPrice: 124000,
-    createdAt: "2026-07-09T00:00:00.000Z",
+    createdAt: "2026-08-16T04:00:00.000Z",
   },
   {
     id: "seed-06",
@@ -100,7 +100,7 @@ export const SEED_RESERVATIONS: Reservation[] = [
     paymentMethod: "credit",
     status: "confirmed",
     totalPrice: 160000,
-    createdAt: "2026-07-12T00:00:00.000Z",
+    createdAt: "2026-08-18T06:00:00.000Z",
   },
   {
     id: "seed-07",
@@ -116,6 +116,6 @@ export const SEED_RESERVATIONS: Reservation[] = [
     paymentMethod: "onsite",
     status: "confirmed",
     totalPrice: 184000,
-    createdAt: "2026-07-15T00:00:00.000Z",
+    createdAt: "2026-08-20T01:00:00.000Z",
   },
 ];
