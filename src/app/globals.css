@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+/* 雪解-Yukige- ホテル予約サイト デザインシステム（企画書 Phase 2 / CLAUDE.md 準拠）
+   トンマナ：静けさ・特別感・雪解けの季節感（藍×琥珀のダークトーン） */
+@theme {
+  /* カラー：Primary(藍) / Paper / Mist(控えめな本文) / Accent 1(琥珀) / Accent 2(藍系アクセント)
+     コントラスト比は実装着手前に計算済み（docs/planning.md Phase 2参照）。 */
+  --color-ink: #12141c;
+  --color-ink-800: #1c1f2b;
+  --color-ink-600: #2c303f;
+  --color-paper: #f4f1e8;
+  --color-mist: #9d988b;
+
+  /* amber自体がink/ink-800いずれの上でも4.5:1以上を確保しているため、装飾・テキスト両方に使える。 */
+  --color-amber: #c98a3d;
+
+  /* indigo自体は装飾・非テキスト用途（ink上4.19でテキストには不足）。
+     テキストにはindigo-softを使う(ink上6.19、ink-800上5.52)。 */
+  --color-indigo: #5b7ba0;
+  --color-indigo-soft: #7b98bd;
+
+  /* タイポグラフィ：見出しは和文明朝(Zen Old Mincho)、本文はNoto Sans JP。
+     ⑦TOKIのShippori Minchoとは別の書体で差別化する。 */
+  --font-mincho: var(--font-zen-old-mincho-google), serif;
+  --font-sans-jp: var(--font-noto-sans-jp), sans-serif;
+
+  /* 余白：8pxグリッド基準、セクション間 96px(デスクトップ)/56px(モバイル) */
+  --spacing-section: 6rem;
+  --spacing-section-mobile: 3.5rem;
+
+  --ease-product: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ⑥Nolanに続き2例目のダークモード基調だが、配色・書体は全く別のものにする
+   （docs/planning.md 意思決定ログ）。 */
+:root {
+  --background: var(--color-ink);
+  --foreground: var(--color-paper);
+}
+
+* {
+  border-color: var(--color-ink-600);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans-jp);
+}
+
+/* 全インタラクティブ要素のフォーカスリング */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
