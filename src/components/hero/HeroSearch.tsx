@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
+import { formatDateLocal } from "@/lib/date";
 
 const searchSchema = z
   .object({
@@ -20,10 +21,6 @@ const searchSchema = z
 // useFormの3つ目の型引数（変換後の型）をhandleSubmitのコールバックに渡す。
 type SearchFormInput = z.input<typeof searchSchema>;
 type SearchFormOutput = z.output<typeof searchSchema>;
-
-function toDateInputValue(date: Date): string {
-  return date.toISOString().slice(0, 10);
-}
 
 const today = new Date();
 const defaultCheckIn = new Date(today);
@@ -44,8 +41,8 @@ export default function HeroSearch() {
   } = useForm<SearchFormInput, unknown, SearchFormOutput>({
     resolver: zodResolver(searchSchema),
     defaultValues: {
-      checkIn: toDateInputValue(defaultCheckIn),
-      checkOut: toDateInputValue(defaultCheckOut),
+      checkIn: formatDateLocal(defaultCheckIn),
+      checkOut: formatDateLocal(defaultCheckOut),
       guests: 2,
     },
   });
