@@ -18,6 +18,7 @@ const notoSansJP = Noto_Sans_JP({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://yukige.sakuyalabs.com"),
+  alternates: { canonical: "/" },
   title: {
     default: "雪解-Yukige- | 温泉旅館",
     template: "%s | 雪解-Yukige-",
